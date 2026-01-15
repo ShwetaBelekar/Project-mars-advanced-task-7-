@@ -1,0 +1,954 @@
+{
+	"id": "0bf7ad6b-0a86-4c52-aece-52512aaf2af9",
+	"name": "Advance Task 6 Project Mars",
+	"timestamp": "2026-01-14T23:01:35.679Z",
+	"collection_id": "41690629-e7739b84-d43f-4306-86cb-28aed2364b5c",
+	"folder_id": 0,
+	"environment_id": "41690629-5e253364-8746-4f22-8984-ec2a4d0c3496",
+	"totalPass": 48,
+	"delay": 0,
+	"persist": false,
+	"status": "finished",
+	"startedAt": "2026-01-14T23:01:33.376Z",
+	"totalFail": 1,
+	"results": [
+		{
+			"id": "3b9f8b4b-33b1-4182-bc85-7c302f66549c",
+			"name": "Get login Page",
+			"url": "http://localhost:5003/",
+			"time": 14,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				14
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "5fd7235e-f404-42d2-8480-85ff25eb4c4f",
+			"name": "Signin into Project Mars",
+			"url": "http://localhost:60968/authentication/authentication/signin",
+			"time": 48,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Response has token": true,
+				"Signin response schema is valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response has token": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Signin response schema is valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				48
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Response has token": true,
+					"Signin response schema is valid": true
+				}
+			]
+		},
+		{
+			"id": "36049c9f-bf62-4fe2-bd2f-4bb148ac7b66",
+			"name": "Add Language",
+			"url": "http://localhost:60190/profile/profile/addLanguage",
+			"time": 11,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Language added successfully": true,
+				"Response schema is valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Language added successfully": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response schema is valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				11
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Language added successfully": true,
+					"Response schema is valid": true
+				}
+			]
+		},
+		{
+			"id": "7e2ba55d-e1c9-4b48-aea8-aa499bbd6cc8",
+			"name": "Check Language",
+			"url": "http://localhost:60190/profile/profile/getLanguage",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				9
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "62f164ef-b6b7-491e-b4f9-c51775a1de8a",
+			"name": "Edit existing language",
+			"url": "http://localhost:60190/profile/profile/updateLanguage",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Language updated successfully": true,
+				"Response schema is valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Language updated successfully": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response schema is valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Language updated successfully": true,
+					"Response schema is valid": true
+				}
+			]
+		},
+		{
+			"id": "f58f4145-8e12-4635-bc45-248280fdf6d8",
+			"name": "Delete Language",
+			"url": "http://localhost:60190/profile/profile/deleteLanguage",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Language deleted successfully": true,
+				"Response schema is valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Language deleted successfully": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response schema is valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Language deleted successfully": true,
+					"Response schema is valid": true
+				}
+			]
+		},
+		{
+			"id": "70b2748c-a8a2-4a43-9d5b-61ebc50e2596",
+			"name": "Add Skill",
+			"url": "http://localhost:60190/profile/profile/addSkill",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Skill added successfully": true,
+				"Response schema is valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Skill added successfully": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response schema is valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Skill added successfully": true,
+					"Response schema is valid": true
+				}
+			]
+		},
+		{
+			"id": "b85e0e02-1128-4df0-a297-526d2a4418ea",
+			"name": "Edit exisiting skill",
+			"url": "http://localhost:60190/profile/profile/updateSkill",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Skill updated successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Skill updated successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Skill updated successfully": true
+				}
+			]
+		},
+		{
+			"id": "5e740ba8-a8e2-48f5-8de2-8e7e59712855",
+			"name": "Delete Skill",
+			"url": "http://localhost:60190/profile/profile/deleteSkill",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Skill deleted successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Skill deleted successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Skill deleted successfully": true
+				}
+			]
+		},
+		{
+			"id": "10e99cd2-3225-4986-a2fd-3ed10fee0c70",
+			"name": "Add Education",
+			"url": "http://localhost:60190/profile/profile/addEducation",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Education added successfully": true,
+				"Response schema is valid": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Education added successfully": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response schema is valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Education added successfully": true,
+					"Response schema is valid": true
+				}
+			]
+		},
+		{
+			"id": "93ae4a38-6a95-4643-8951-1a26cbaeebc1",
+			"name": "Edit Education",
+			"url": "http://localhost:60190/profile/profile/updateEducation",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Education updated successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Education updated successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Education updated successfully": true
+				}
+			]
+		},
+		{
+			"id": "04eebb75-9065-4c0e-ab60-05d33f456a48",
+			"name": "Delete Education",
+			"url": "http://localhost:60190/profile/profile/deleteEducation",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Education deleted successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Education deleted successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Education deleted successfully": true
+				}
+			]
+		},
+		{
+			"id": "d3aebbdd-2a46-4f47-9b94-7fcee0080675",
+			"name": "Add Certification",
+			"url": "http://localhost:60190/profile/profile/addCertification",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Certification added successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Certification added successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Certification added successfully": true
+				}
+			]
+		},
+		{
+			"id": "8d399215-3b1f-418c-9767-daa1972fbb63",
+			"name": "Edit Certification",
+			"url": "http://localhost:60190/profile/profile/updateCertification",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Certification updated successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Certification updated successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Certification updated successfully": true
+				}
+			]
+		},
+		{
+			"id": "1b839410-5ac9-40f3-96ff-41e809dca7b9",
+			"name": "Delete Certification",
+			"url": "http://localhost:60190/profile/profile/deleteCertification",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Certification deleted successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Certification deleted successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Certification deleted successfully": true
+				}
+			]
+		},
+		{
+			"id": "33e2dccd-c4bf-42b0-8423-5a76c0783b1f",
+			"name": "Add Profile Description",
+			"url": "http://localhost:60190/profile/profile/addInfo",
+			"time": 9,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Profile description updated": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Profile description updated": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				9
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Profile description updated": true
+				}
+			]
+		},
+		{
+			"id": "6e236da1-750b-481c-81df-7099682f6ad2",
+			"name": "Check Profile Description",
+			"url": "http://localhost:60190/profile/profile/getInfo/",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Profile Description added successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Profile Description added successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Profile Description added successfully": true
+				}
+			]
+		},
+		{
+			"id": "328f51d8-9a1e-46b9-b2a8-924fd7e5a85d",
+			"name": "Change Profile Description",
+			"url": "http://localhost:60190/profile/profile/addInfo",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Profile description updated": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Profile description updated": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Profile description updated": true
+				}
+			]
+		},
+		{
+			"id": "b6a7958b-f149-44c5-ba7e-df81fc7b83b1",
+			"name": "Add ShareSkill",
+			"url": "http://localhost:51689/listing/listing/addListing",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Listing added successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Listing added successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Listing added successfully": true
+				}
+			]
+		},
+		{
+			"id": "e36a3d8b-cf32-4c79-8dcd-5a4c0a1fb926",
+			"name": "Edit existing ShareSkill",
+			"url": "http://localhost:51689/listing/listing/addListing",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Listing updated successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Listing updated successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Listing updated successfully": true
+				}
+			]
+		},
+		{
+			"id": "3e678bca-f2f7-4bc3-966f-eaaf3edaebdd",
+			"name": "Check ShareSkill",
+			"url": "http://localhost:51689/listing/listing/GetService/?id=6968204d486855f65c6265ad",
+			"time": 5,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				5
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "aec735f6-a172-4f92-bad6-874fe552b69b",
+			"name": "View ShareSkill record",
+			"url": "http://localhost:60190/profile/profile/getSellerDetails/?uid=68298235283422f41f3fbf52",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {},
+			"testPassFailCounts": {},
+			"times": [
+				7
+			],
+			"allTests": [
+				{}
+			]
+		},
+		{
+			"id": "75440ef6-fffe-4013-8f5f-095ef45be36b",
+			"name": "Disable and Enable ShareSkill record",
+			"url": "http://localhost:51689/listing/listing/toggleIsActive",
+			"time": 10,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Listing status updated": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Listing status updated": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Listing status updated": true
+				}
+			]
+		},
+		{
+			"id": "2127fedb-25aa-43f6-a2de-8bf0285b2443",
+			"name": "Delete existing ShareSkill",
+			"url": "http://localhost:51689/listing/listing/deleteServiceListing",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Listing deleted successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Listing deleted successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Listing deleted successfully": true
+				}
+			]
+		},
+		{
+			"id": "93d69284-7e8d-494e-b78a-4ff3ed14a3a9",
+			"name": "Search Skill by Categories",
+			"url": "http://localhost:51689/listing/listing/searchListings",
+			"time": 20,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code is 200": true,
+				"Skills retrieved successfully": true
+			},
+			"testPassFailCounts": {
+				"Status code is 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Skills retrieved successfully": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"Status code is 200": true,
+					"Skills retrieved successfully": true
+				}
+			]
+		},
+		{
+			"id": "f649ff23-ad73-4935-ba8b-770face5a876",
+			"name": "User SignOut",
+			"url": "http://localhost:60190/profile/profile/isUserAuthenticated",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"User signed out": false
+			},
+			"testPassFailCounts": {
+				"User signed out": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"User signed out": false
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 276,
+	"collection": {
+		"requests": [
+			{
+				"id": "3b9f8b4b-33b1-4182-bc85-7c302f66549c",
+				"method": "GET"
+			},
+			{
+				"id": "5fd7235e-f404-42d2-8480-85ff25eb4c4f",
+				"method": "POST"
+			},
+			{
+				"id": "36049c9f-bf62-4fe2-bd2f-4bb148ac7b66",
+				"method": "POST"
+			},
+			{
+				"id": "7e2ba55d-e1c9-4b48-aea8-aa499bbd6cc8",
+				"method": "GET"
+			},
+			{
+				"id": "62f164ef-b6b7-491e-b4f9-c51775a1de8a",
+				"method": "POST"
+			},
+			{
+				"id": "f58f4145-8e12-4635-bc45-248280fdf6d8",
+				"method": "POST"
+			},
+			{
+				"id": "70b2748c-a8a2-4a43-9d5b-61ebc50e2596",
+				"method": "POST"
+			},
+			{
+				"id": "b85e0e02-1128-4df0-a297-526d2a4418ea",
+				"method": "POST"
+			},
+			{
+				"id": "5e740ba8-a8e2-48f5-8de2-8e7e59712855",
+				"method": "POST"
+			},
+			{
+				"id": "10e99cd2-3225-4986-a2fd-3ed10fee0c70",
+				"method": "POST"
+			},
+			{
+				"id": "93ae4a38-6a95-4643-8951-1a26cbaeebc1",
+				"method": "POST"
+			},
+			{
+				"id": "04eebb75-9065-4c0e-ab60-05d33f456a48",
+				"method": "POST"
+			},
+			{
+				"id": "d3aebbdd-2a46-4f47-9b94-7fcee0080675",
+				"method": "POST"
+			},
+			{
+				"id": "8d399215-3b1f-418c-9767-daa1972fbb63",
+				"method": "POST"
+			},
+			{
+				"id": "1b839410-5ac9-40f3-96ff-41e809dca7b9",
+				"method": "POST"
+			},
+			{
+				"id": "33e2dccd-c4bf-42b0-8423-5a76c0783b1f",
+				"method": "POST"
+			},
+			{
+				"id": "6e236da1-750b-481c-81df-7099682f6ad2",
+				"method": "GET"
+			},
+			{
+				"id": "328f51d8-9a1e-46b9-b2a8-924fd7e5a85d",
+				"method": "POST"
+			},
+			{
+				"id": "b6a7958b-f149-44c5-ba7e-df81fc7b83b1",
+				"method": "POST"
+			},
+			{
+				"id": "e36a3d8b-cf32-4c79-8dcd-5a4c0a1fb926",
+				"method": "POST"
+			},
+			{
+				"id": "3e678bca-f2f7-4bc3-966f-eaaf3edaebdd",
+				"method": "GET"
+			},
+			{
+				"id": "aec735f6-a172-4f92-bad6-874fe552b69b",
+				"method": "GET"
+			},
+			{
+				"id": "75440ef6-fffe-4013-8f5f-095ef45be36b",
+				"method": "POST"
+			},
+			{
+				"id": "2127fedb-25aa-43f6-a2de-8bf0285b2443",
+				"method": "POST"
+			},
+			{
+				"id": "93d69284-7e8d-494e-b78a-4ff3ed14a3a9",
+				"method": "POST"
+			},
+			{
+				"id": "f649ff23-ad73-4935-ba8b-770face5a876",
+				"method": "GET"
+			}
+		]
+	}
+}
