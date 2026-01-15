@@ -1,0 +1,1599 @@
+{
+	"info": {
+		"_postman_id": "e7739b84-d43f-4306-86cb-28aed2364b5c",
+		"name": "Advance Task 6 Project Mars",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41690629"
+	},
+	"item": [
+		{
+			"name": "Get login Page",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5003/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5003",
+					"path": [
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Signin into Project Mars",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"//pm.test(\"Response has token\", () => {\r",
+							"    //const jsonData = pm.response.json();\r",
+							"    //pm.expect(jsonData.token.token).to.be.a('string');\r",
+							"//});\r",
+							"\r",
+							"pm.test(\"Response has token\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.collectionVariables.set(\"authToken\", jsonData.token.token);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Signin response schema is valid\", () => {\r",
+							"    const schema = {\r",
+							"        type: \"object\",\r",
+							"        properties: {\r",
+							"            token: {\r",
+							"                type: \"object\",\r",
+							"                properties: {\r",
+							"                    token: { type: \"string\" }\r",
+							"                }\r",
+							"            },\r",
+							"            user: {\r",
+							"                type: \"object\",\r",
+							"                properties: {\r",
+							"                    id: { type: \"number\" },\r",
+							"                    email: { type: \"string\" }\r",
+							"                }\r",
+							"            }\r",
+							"        }\r",
+							"    };\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"moneytony@ymail.com\",\r\n    \"password\": \"Tonymoney@2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60968/authentication/authentication/signin",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60968",
+					"path": [
+						"authentication",
+						"authentication",
+						"signin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Language",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Language added successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.id).to.be.a('string');\r",
+							"    pm.collectionVariables.set(\"languageId\", pm.response.json().id);\r",
+							"   \r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response schema is valid\", () => {\r",
+							"    const schema = {\r",
+							"        type: \"object\",\r",
+							"        properties: {\r",
+							"            success: { type: \"boolean\" },\r",
+							"            id: { type: \"string\" }\r",
+							"        }\r",
+							"    };\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Hindi\",\r\n  \"level\": \"Basic\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/addLanguage",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"addLanguage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check Language",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Hindi\",\r\n  \"level\": \"Basic\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/getLanguage",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"getLanguage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit existing language",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							" pm.test(\"Language updated successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    //pm.expect(jsonData.message).to.equal(\"Language added successfully\");\r",
+							"    pm.expect(jsonData.message).to.be.a('string');\r",
+							"});\r",
+							"pm.test(\"Response schema is valid\", () => {\r",
+							"    const schema = {\r",
+							"        type: \"object\",\r",
+							"        properties: {\r",
+							"            success: { type: \"boolean\" },\r",
+							"            message: { type: \"string\" }\r",
+							"        }\r",
+							"    };\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"id\": \"{{languageId}}\",\r\n  \"name\": \"English\",\r\n  \"level\": \"Basic\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/updateLanguage",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"updateLanguage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Language",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Language deleted successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.language).to.equal(\"English\");\r",
+							"      \r",
+							"    \r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response schema is valid\", () => {\r",
+							"    const schema = {\r",
+							"        type: \"object\",\r",
+							"        properties: {\r",
+							"            success: { type: \"boolean\" },\r",
+							"            language: { type: \"string\" }\r",
+							"        }\r",
+							"    };\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"{{languageId}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/deleteLanguage",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"deleteLanguage"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Skill",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Skill added successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"      pm.expect(jsonData.id).to.be.a('string');\r",
+							"      pm.environment.set(\"skillId\", jsonData.id);\r",
+							"});\r",
+							"pm.test(\"Response schema is valid\", () => {\r",
+							"    const schema = {\r",
+							"        type: \"object\",\r",
+							"        properties: {\r",
+							"            success: { type: \"boolean\" },\r",
+							"            id: { type: \"string\" }\r",
+							"        }\r",
+							"    };\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"Skill\": \"Singing\",\r\n  \"ExperienceLevel\": \"Beginner\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/addSkill",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"addSkill"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit exisiting skill",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Skill updated successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.id).to.be.a('string');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"PersonSkillId\": \"{{skillId}}\",\r\n  \"Skill\": \"Singing\",\r\n  \"ExperienceLevel\": \"Expert\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/updateSkill",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"updateSkill"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Skill",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Skill deleted successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.skill).to.equal(\"Singing\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"PersonSkillId\": \"{{skillId}}\"\r\n \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/deleteSkill",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"deleteSkill"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Education",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Education added successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"      pm.expect(jsonData.id).to.be.a('string');\r",
+							"      pm.environment.set(\"educationId\", jsonData.id);\r",
+							"});\r",
+							"pm.test(\"Response schema is valid\", () => {\r",
+							"    const schema = {\r",
+							"        type: \"object\",\r",
+							"        properties: {\r",
+							"            success: { type: \"boolean\" },\r",
+							"            id: { type: \"string\" }\r",
+							"        }\r",
+							"    };\r",
+							"    pm.response.to.have.jsonSchema(schema);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"country\": \"Netherlands\",\r\n\"degree\": \"Economics\",\r\n\"instituteName\": \"Model College\",\r\n\"title\": \"B.A\",\r\n\"yearOfGraduation\": \"2008\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/addEducation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"addEducation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Education",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							" pm.test(\"Education updated successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.message).to.equal(\"Education Updated Successfully\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"country\": \"Netherlands\",\r\n\"degree\": \"Economics\",\r\n\"id\": \"{{educationId}}\",\r\n\"instituteName\": \"Mumbai University\",\r\n\"title\": \"B.A\",\r\n\"yearOfGraduation\": \"2008\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/updateEducation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"updateEducation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Education",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Education deleted successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"     pm.expect(jsonData.message).to.equal(\"Education Deleted Successfully\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"{{educationId}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/deleteEducation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"deleteEducation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Certification",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Certification added successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"      pm.expect(jsonData.id).to.be.a('string');\r",
+							"       pm.environment.set(\"certificationId\", jsonData.id);\r",
+							"\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"certificationFrom\": \"Industry Connect\",\r\n\"certificationName\": \"Software Developer\",\r\n\"certificationYear\": \"2008\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/addCertification",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"addCertification"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit Certification",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							" pm.test(\"Certification updated successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"   \r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"certificationFrom\": \"Industry Connect\",\r\n\"certificationName\": \"Software Tester\",\r\n\"certificationYear\": \"2008\",\r\n\"id\": \"{{certificationId}}\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/updateCertification",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"updateCertification"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Certification",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Certification deleted successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.certificationName).to.be.a('string');\r",
+							"     pm.expect(jsonData.certificationName).to.equal(\"Software Tester\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"{{certificationId}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/deleteCertification",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"deleteCertification"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Profile Description",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Profile description updated\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.message).to.equal(\"Description Updated Successfully\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \"description\": \"Hi I am Tony Money your friend guide and well wisher.\",\r\n   \"personId\": 0\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/addInfo",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"addInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check Profile Description",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Profile Description added successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"     \r",
+							"       pm.environment.set(\"personId\", jsonData.id);\r",
+							"\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/getInfo/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"getInfo",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Change Profile Description",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Profile description updated\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.message).to.equal(\"Description Updated Successfully\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"description\": \"Hi Everyone I am Tony Money. I can speak three languages fluently and they are English Hindi and Marathi so if anyone is interested in learning these languages please tell me know i am happy to help. I have acquired some skills from my previous jobs and from my hobbies and they are: 1) Basic grooming and make up this skill will help you look professional, smart and presentable everyday if you are office, business or stay at home women. 2)Calligraphy this skill helps develop fine motor skills improves memory retention and encourages creativity and encourages creativity.\",\r\n   \"personId\": \"{{personId}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/addInfo",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"addInfo"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add ShareSkill",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Listing added successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.id).to.be.a('string');\r",
+							"    pm.expect(jsonData.editFlag).to.be.false;\r",
+							"    pm.environment.set(\"listingId\", jsonData.id);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Selenium\",\r\n    \"description\": \"Automation testing tool\",\r\n    \"categoryId\": \"3\",\r\n    \"subcategoryId\": \"1\",\r\n    \"tags\": [{\"id\": \"Software testing\", \"text\": \"Software testing\"}],\r\n    \"serviceType\": \"1\",\r\n    \"locationType\": \"0\",\r\n    \"skillTrade\": [],\r\n    \"charge\": \"10\",\r\n    \"isActive\": \"true\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:51689/listing/listing/addListing",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "51689",
+					"path": [
+						"listing",
+						"listing",
+						"addListing"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Edit existing ShareSkill",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Listing updated successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.id).to.be.a('string');\r",
+							"    pm.expect(jsonData.editFlag).to.be.true;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n   \r\n    \"title\": \"Playwright\",\r\n    \"description\": \"Atomation testing tool\",\r\n    \"categoryId\": \"3\",\r\n    \"subcategoryId\": \"1\",\r\n    \"tags\": [{\"id\": \"Software testing\", \"text\": \"Software testing\"}],\r\n    \"serviceType\": \"1\",\r\n    \"locationType\": \"0\",\r\n    \"skillTrade\": [],\r\n    \"charge\": \"10\",\r\n    \"isActive\": \"true\",\r\n    \"id\": \"{{listingId}}\"\r\n   \r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:51689/listing/listing/addListing",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "51689",
+					"path": [
+						"listing",
+						"listing",
+						"addListing"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check ShareSkill",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:51689/listing/listing/GetService/?id={{listingId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "51689",
+					"path": [
+						"listing",
+						"listing",
+						"GetService",
+						""
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "{{listingId}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "View ShareSkill record",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/getSellerDetails/?uid=68298235283422f41f3fbf52",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"getSellerDetails",
+						""
+					],
+					"query": [
+						{
+							"key": "uid",
+							"value": "68298235283422f41f3fbf52"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Disable and Enable ShareSkill record",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Listing status updated\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"   pm.expect(jsonData.active).to.be.a('boolean');\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\"{{listingId}}\"",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:51689/listing/listing/toggleIsActive",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "51689",
+					"path": [
+						"listing",
+						"listing",
+						"toggleIsActive"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete existing ShareSkill",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Listing deleted successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.title).to.equal(\"Playwright\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\"{{listingId}}\"",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:51689/listing/listing/deleteServiceListing",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "51689",
+					"path": [
+						"listing",
+						"listing",
+						"deleteServiceListing"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Search Skill by Categories",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Skills retrieved successfully\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.success).to.be.true;\r",
+							"    pm.expect(jsonData.data).to.be.an('array');\r",
+							"     pm.expect(jsonData.totalCount).to.equal(jsonData.data.length);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"terms\": {\r\n        \"searchString\": \"\",\r\n        \"categoryIndex\": null,\r\n        \"subcategoryIndex\": null,\r\n        \"uId\": null\r\n    },\r\n    \"sortPagination\": {\r\n        \"offset\": 0,\r\n        \"limit\": 9\r\n    }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:51689/listing/listing/searchListings",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "51689",
+					"path": [
+						"listing",
+						"listing",
+						"searchListings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "User SignOut",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"User signed out\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"    pm.environment.unset(\"authToken\");\r",
+							"   \r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{authToken}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:60190/profile/profile/isUserAuthenticated",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "60190",
+					"path": [
+						"profile",
+						"profile",
+						"isUserAuthenticated"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "authToken",
+			"value": ""
+		},
+		{
+			"key": "languageId",
+			"value": ""
+		}
+	]
+}
